@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:560px;margin:0 auto;padding:12px 16px 0}
+.ttl{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.lvl{display:flex;gap:10px;align-items:baseline;font:800 1.15rem Rubik,system-ui,sans-serif}
+.lvl span{font:600 .85rem system-ui;color:var(--mut)}#sk{margin-left:auto}
+.bar{height:14px;border:3px solid var(--ink);border-radius:8px;background:var(--card);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--my);transition:width .5s cubic-bezier(.2,1.4,.4,1)}
+main{max-width:560px;margin:0 auto;padding:18px 16px 150px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:20px}
+.in{animation:in .35s cubic-bezier(.2,1.4,.4,1)}@keyframes in{from{transform:translateY(18px) scale(.97);opacity:0}}
+h2{font:800 1.7rem/1.15 Rubik,system-ui,sans-serif;margin:6px 0 10px}p{margin:0 0 12px}
+.kk{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.nx{text-align:center;color:var(--mut);font-size:.9rem;margin:16px 0 0}
+.tm{border-bottom:3px dotted var(--co);font-weight:600;cursor:help}
+#tip{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--my);color:#1c1a15;border:3px solid #1c1a15;border-radius:12px;padding:10px 12px;font-size:.95rem;display:none;z-index:15}
+#tip.on{display:block;animation:in .25s}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:3px solid var(--ink);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:10}
+.go{display:block;width:100%;max-width:528px;margin:0 auto;font:800 1.2rem Rubik,system-ui,sans-serif;padding:16px;background:var(--co);color:#1c1a15;border:3px solid var(--ink);border-radius:14px;box-shadow:0 6px 0 var(--ink);cursor:pointer;touch-action:manipulation;user-select:none}
+.go:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:12px;margin:10px 0;font:600 1rem system-ui;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.opt.ok{background:var(--gr);color:var(--bg)}.opt.no{opacity:.45;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ex{font-weight:600;color:var(--gr);margin-top:10px}
+.it{background:var(--bg);border:3px solid var(--ink);border-radius:12px;padding:10px 12px;margin:10px 0;animation:in .35s}
+.st{display:inline-block;background:var(--my);color:#1c1a15;padding:2px 8px;border-radius:6px;font-weight:800}
+.sm{color:var(--mut);font-size:.9rem}a{color:var(--mut)}
+.ta{width:100%;min-height:96px;border:3px solid var(--ink);border-radius:12px;padding:10px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical}
+.clock{font:800 3.2rem Rubik,system-ui,sans-serif;text-align:center;margin:10px 0}
+.nr{position:relative;width:160px;height:160px;border:3px solid var(--ink);border-radius:50%;overflow:hidden;margin:16px auto 8px;background:var(--bg)}
+.fill{position:absolute;bottom:0;left:0;right:0;height:0;background:var(--gr)}
+.line{position:absolute;left:0;right:0;top:18%;border-top:3px dashed var(--co)}
+.nr.f{animation:fl .45s}@keyframes fl{0%{background:var(--co);transform:scale(1.12)}100%{transform:scale(1)}}
+.cnt{text-align:center;font-weight:700}
+#pop{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--my);color:#1c1a15;border:3px solid #1c1a15;border-radius:999px;padding:6px 16px;font:800 1rem Rubik,system-ui,sans-serif;box-shadow:3px 3px 0 #1c1a15;opacity:0;pointer-events:none;z-index:30;white-space:nowrap}
+#pop.on{animation:pp 1.6s forwards}#pop.big{font-size:1.3rem}
+@keyframes pp{0%{opacity:0;transform:translate(-50%,-10px) scale(.8)}12%{opacity:1;transform:translate(-50%,0) scale(1.1)}22%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0}}
+#pt{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.rv{margin-left:6px;font-size:1.1rem;line-height:1;padding:4px 8px;background:var(--card);border:3px solid var(--ink);border-radius:10px;box-shadow:0 3px 0 var(--ink);cursor:pointer;display:none;align-self:center}
+.rv:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.lib{line-height:1.3}.lib .kk{display:block}
+.nv{display:flex;gap:10px;margin-top:16px}
+.mini{flex:1;font:800 1.2rem Rubik,system-ui,sans-serif;padding:8px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);border-radius:10px;box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.mini:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}.mini:disabled{opacity:.35;cursor:default}
+[hidden]{display:none!important}
+button:focus-visible,.tm:focus-visible,textarea:focus-visible{outline:3px solid var(--co);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* added for statistics: formulas and the chapter switcher */
+.fm{display:grid;gap:8px;justify-items:center;background:var(--bg);border:3px solid var(--ink);border-radius:12px;padding:12px 8px;margin:12px 0;font-weight:700;font-size:1.12rem}
+.fr{display:inline-grid;text-align:center;vertical-align:middle;margin:0 3px;font-size:.94em;line-height:1.35}.fr i{font-style:normal;padding:0 5px}.fr i+i{border-top:2px solid currentColor}
+.sw{max-width:560px;margin:0 auto;padding:10px 16px 0;display:flex;gap:8px;align-items:center}.sw a{font-weight:700;font-size:.92rem;text-decoration:none;color:var(--ink);padding:5px 11px;border:3px solid transparent;border-radius:10px}
+.sw a[href^="index"]{margin-right:auto;padding-left:0;text-decoration:underline}.sw a[aria-current]{background:var(--my);color:#1c1a15;border-color:#1c1a15}.sw a:focus-visible,main a:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+main .card p a{color:var(--ink);font-weight:700}
+</style></head><body>
+<nav class="sw" aria-label="Chapter quests"><a href="index.html">Study guide</a><a href="#10">Ch 10</a><a href="#11">Ch 11</a><a href="#14">Ch 14</a></nav>
+<header><div class="ttl" id="ttl"></div><div class="lvl"><b id="lv"></b><span id="xt"></span><span id="sk"></span><button class="rv" id="rv" aria-label="Review earlier steps">📚</button></div><div class="bar"><i id="xb"></i></div></header>
+<main><div class="card" id="card"></div><p class="nx" id="nx"></p></main>
+<div id="tip"></div><div class="dock"><button class="go" id="go"></button></div><div id="pop"></div><canvas id="pt"></canvas>
+<script>
+(()=>{ // keeps the names below private to this page (the engine uses the name "top", which browsers reserve at page level)
+/* =====================================================================
+   QUEST TEMPLATE: a one-step-at-a-time learning or habit app
+   ---------------------------------------------------------------------
+   HOW TO USE
+   1. Edit CONFIG (title, palette, levels, XP, button text).
+   2. Edit GLOSSARY: hard words that get a tap-for-meaning popup.
+      Use them in any text as {word} or {word|shown text}.
+      One-off: [word|plain meaning].
+   3. Edit LISTS (mission lists) and STEPS (the journey, in order).
+   4. Leave the ENGINE section alone unless you want new behavior.
+   The 📚 button in the header opens a review library of every finished
+   step (flashcard style). It appears by itself and needs no setup.
+
+   STEP TYPES (each goes in STEPS)
+   read    {k:'read', h:'Title', b:'Text', btn:'Button label'}
+   tap     {k:'tap', h, b, goal:3, leak:.5, add:.3, label:'ZAP ⚡', unit:'sparks', done:'Nice!'}
+           A tap-to-charge game. leak = drain per second, add = charge per tap.
+   quiz    {k:'quiz', h, q:'Question', o:['A','B','C'], a:1, e:'Why it is right'}
+           a = index of the correct option (starts at 0).
+   choice  {k:'choice', h, q, o:['A','B'], f:['Reply to A','Reply to B'], id:'style'}
+           No right answer. Shows a reply. id (optional) saves it to the recap.
+   reflect {k:'reflect', h, q:'Prompt', id:'plan', ph:'Placeholder'}
+           A short note the person types. Saved on their device and shown in the recap.
+   list    {k:'list', h, b, it:['Item 1','Item 2']}
+           Items appear one tap at a time.
+   sprint  {k:'sprint', h, b, sec:60, btn:'Start'}
+           A countdown timer for a focus burst.
+   quest   {k:'quest', h, list:'demo', xp:10}
+           One mission at a time from LISTS.demo. Item = [title, text, star?].
+   end     {k:'end', h, b}
+           Final card with a recap, stats and a reset link.
+
+   WRITING TIPS (these are what make it feel good)
+   - One idea per step. Two or three short sentences.
+   - Put a quiz or tap after every 2 to 3 reads.
+   - Explain every hard word in the GLOSSARY in a few simple words.
+   - Give missions that take under an hour; use sprints for tiny ones.
+
+   PROMPT TO GIVE CLAUDE
+   "Fill this quest template for [topic]. Keep the engine. Write 12 to 15
+   STEPS with a mix of types, a GLOSSARY, a LISTS.missions with 10 missions,
+   and pick the [paper|sky|mint|plum] palette."
+   ===================================================================== */
+
+/* ============ EDIT HERE: CHAPTERS ============
+   One file, three quests. quest.html#10, quest.html#11 and quest.html#14 each have their own
+   CONFIG values, GLOSSARY, missions and STEPS, and each saves its own progress. */
+const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;         // a fraction
+const fm=(...l)=>`<span class="fm">${l.map(x=>`<span>${x}</span>`).join('')}</span>`; // a formula box, one line per argument
+const solve=(id,t)=>` <a href="index.html#/c/${id.slice(0,2)}/solve/${id}">Check it with the solved steps</a>`;
+const XB='x̄',YB='ȳ';
+
+const QUESTS={
+10:{
+  config:{title:'Normal curve quest',palette:'sky',storageKey:'stats12-quest-10-v1'},
+  glossary:{
+    mean:'the balance point of the data, written μ',
+    sigma:'standard deviation: how wide the bell is',
+    variance:'σ squared. Take its root to get σ',
+    z:'how many spreads a value is above (+) or below (−) the mean',
+    phi:'Φ(z): the area to the LEFT of z, read from the table',
+    percentile:'the value with that much area below it'
+  },
+  missions:[
+    ['Defective washers','Mean 5.05 mm, σ = 0.05 mm. Only 4.95 to 5.10 mm is accepted. Find the percentage of defective washers.'+solve('10.2-2b')],
+    ['Heights to the nearest cm','Mean 150.3 cm, σ = 5.0 cm. Find P(less than 153), P(more than 145) and P(146 to 152). Watch the word “nearest”.'+solve('10.2-4a')],
+    ['Percentile and cut-off','μ = 500, σ = 100. Find the 95th percentile, both quartiles, and the score where the top 40% begins.'+solve('10.2-6c')],
+    ['One fact is missing','Rods: variance 4, and 10% are shorter than 17.4 cm. First find μ. Then find P(18 to 23 cm).'+solve('10.2-9b'),1],
+    ['First class and failed','Of 450 candidates, 25 scored 60% or more and 90 scored less than 30%. Find μ and σ.'+solve('10.2-13a'),1],
+    ['Pass and distinction','80% passed (40 marks) and 10% got distinction (75 marks). Find the average marks.'+solve('10.2-15b'),1]
+  ],
+  steps:[
+   {k:'read',h:'One curve, the whole chapter',b:'Nearly every long question here asks for one thing: an area under a bell. In a few small steps you will know how to find it. Tap any dotted word for a plain meaning.',btn:'Let’s go'},
+   {k:'read',h:'A bell with two dials',b:'The {mean} slides the bell left or right. {sigma|σ} makes it wide or thin. We write it like this:'+fm('X ~ N(μ, σ²)')+'Careful: the second number is the {variance}, not σ.'},
+   {k:'quiz',h:'Catch the trap',q:'X ~ N(50, 100). What is σ?',o:['100','10','50'],a:1,e:'100 is the variance. Its square root is 10.'},
+   {k:'tap',h:'Fill the bell',b:'All the area under the bell is 1. Tap fast and fill it three times: one spread, two spreads, three spreads.',goal:3,leak:.5,add:.3,label:'FILL',unit:'areas',done:'68.27%, 95.45% and 99.73% of the area lies within 1σ, 2σ and 3σ.'},
+   {k:'read',h:'Turn X into z',b:'One table serves every bell, so we change X into {z} first.'+fm(`z = ${fr('x − μ','σ')}`)+'Mean 50, σ = 10, x = 65: z = 15 ÷ 10 = 1.5. So 65 is one and a half spreads above average.'},
+   {k:'quiz',h:'Your turn',q:'μ = 30, σ = 4, x = 24. Find z.',o:['1.5','−6','−1.5'],a:2,e:'(24 − 30) ÷ 4 = −1.5. Minus only means below average.'},
+   {k:'list',h:'Only four shapes',b:'{phi|Φ(z)} is the area on the left. Every question is one of these four.',it:['<b>Less than a:</b> Φ(a)','<b>More than a:</b> 1 − Φ(a)','<b>Between a and b:</b> Φ(b) − Φ(a)','<b>Middle, from −a to a:</b> 2Φ(a) − 1']},
+   {k:'quiz',h:'Choose the shape',q:'Mean 50, σ = 10, and Φ(1.5) = 0.9332. What is P(X > 65)?',o:['0.9332','0.0668','0.8664'],a:1,e:'More than means 1 minus the left area: 1 − 0.9332 = 0.0668.'},
+   {k:'read',h:'Walk backwards',b:'Sometimes the area is given and the value is missing. Go in this order: area below, then z, then x.'+fm('x = μ + σz')+'“Top 10%” means 90% is below. That is the 90th {percentile}.'},
+   {k:'quiz',h:'Where does the top 10% start?',q:'Mean 50, σ = 10, and z for 0.90 is 1.282.',o:['51.28','37.18','62.82'],a:2,e:'50 + 10 × 1.282 = 62.82.'},
+   {k:'read',h:'The favourite long question',b:'Two percentages are given, but no μ and no σ. Each percentage gives one equation.'+fm('30 − μ = −0.8416 σ','60 − μ = 1.5928 σ')+'Subtract them and μ disappears: 30 = 2.4344 σ, so σ = 12.32. Put it back and μ = 40.37.'},
+   {k:'quiz',h:'The sign that saves the answer',q:'20% of marks are below 30. What is z for 30?',o:['0.20','−0.8416','0.8416'],a:1,e:'Less than half is below 30, so 30 is under the mean and z is negative.'},
+   {k:'choice',h:'Know your weak spot',q:'Which slip is more like you?',o:['Forgetting “1 minus”','Mixing σ with σ²'],f:['Then underline “more than” in the question before you calculate.','Then make σ = √variance your first written line, every time.'],id:'Slip to watch'},
+   {k:'sprint',h:'Memory sprint',b:'Take a pen. Write the four area shapes and the two z formulas from memory before the clock ends.',sec:60,btn:'Start 60 seconds'},
+   {k:'reflect',h:'Your opening line',q:'Write the first line you will put in every chapter 10 answer.',id:'My first line, chapter 10',ph:'For example: μ = ..., σ = ..., z = (x − μ) ÷ σ'},
+   {k:'quest',h:'Long question missions',list:'missions',xp:15},
+   {k:'end',h:'You can read any bell',b:'Value to area, area to value, and both unknowns. That is the full chapter. Next is chapter 11, where the same bell is used for a whole sample.'}
+  ]
+},
+11:{
+  config:{title:'Sampling quest',palette:'mint',storageKey:'stats12-quest-11-v1'},
+  glossary:{
+    population:'everyone or everything you want to know about',
+    sample:'the few you actually pick',
+    parameter:'a number about the whole population. It is fixed',
+    statistic:'a number from one sample. It changes from sample to sample',
+    replacement:'with replacement means the picked unit goes back and can be picked again',
+    'standard-error':'the standard deviation of a statistic, for example of the sample mean',
+    pi:'here π is the population proportion, not 3.14'
+  },
+  missions:[
+    ['Your first full distribution','Population 2, 4, 6, 8, 10, 12. Samples of size 2 with replacement. Make the distribution of the mean and verify both results.'+solve('11.2-3a'),1],
+    ['Now without replacement','Population 2, 4, 6, 6, 8, 10, size 2, without replacement. The two 6s are separate units. Verify mean and standard error.'+solve('11.2-4a'),1],
+    ['Two populations','Size 2 from 3, 4, 5 and size 3 from 0, 3, both with replacement. Distribution of the difference of means.'+solve('11.3-2a'),1],
+    ['Formula only','A: mean 6.5, σ = 0.9, n = 36. B: mean 6.0, σ = 0.8, n = 49. Mean and standard error of the difference.'+solve('11.3-3a')],
+    ['Proportion of even numbers','Population 2, 3, 4, 5, 6, 8, size 2, with replacement. Distribution of P and verification.'+solve('11.4-2a')],
+    ['Mean and variance together','Population 2, 4, 6, 8, 10, size 2, with replacement. Distributions of the mean and of S².'+solve('11.4-6a'),1]
+  ],
+  steps:[
+   {k:'read',h:'Samples disagree',b:'You take a {sample} and get an average of 43. Your friend takes another and gets 46. Nobody made a mistake. This chapter tells you how much samples may disagree.',btn:'Show me'},
+   {k:'read',h:'Two kinds of numbers',b:'A {parameter} belongs to the {population}. A {statistic} belongs to the sample. <b>P with P, S with S.</b>'+fm('μ, σ², π are parameters',`${XB}, s², p are statistics`)},
+   {k:'quiz',h:'Which one is it?',q:'All 1000 members were counted. Their mean age is 43. This 43 is a',o:['statistic','parameter'],a:1,e:'It came from everyone, so it is a parameter.'},
+   {k:'read',h:'How many samples?',b:'With {replacement} there are N choices every time. Without it, one choice fewer each time.'+fm('with: N<sup>n</sup>','without: N(N − 1)(N − 2) …')+'From 2, 4, 6 with n = 2 you get 9 samples with replacement and 6 without.'},
+   {k:'quiz',h:'Count them',q:'N = 5, n = 2, without replacement. How many ordered samples?',o:['10','25','20'],a:2,e:'5 × 4 = 20. This book counts order, so (2, 4) and (4, 2) are two samples.'},
+   {k:'list',h:'The long question in 6 moves',b:'It looks long, but the moves never change.',it:['<b>1.</b> Count the samples.','<b>2.</b> List them with their means.','<b>3.</b> Make the table of f and p.','<b>4.</b> Mean and variance from the table.','<b>5.</b> μ and σ² from the population.','<b>6.</b> Verify: write both sides.']},
+   {k:'tap',h:'Let the samples balance',b:'High samples and low samples cancel each other. Keep drawing until the average settles three times.',goal:3,leak:.5,add:.3,label:'DRAW',unit:'rounds',done:'The average of all sample means is exactly μ. Always.'},
+   {k:'quiz',h:'No calculating',q:'Population 2, 4, 6, 8 has μ = 5. What is the mean of all the sample means?',o:['A little less than 5','Exactly 5','It depends on n'],a:1,e:'The centre never moves, with or without replacement.'},
+   {k:'read',h:'But the spread shrinks',b:'A mean jumps around less than one single value.'+fm(`variance of ${XB} = ${fr('σ²','n')}`)+'Its root is the {standard-error|standard error}. For 2, 4, 6, 8: σ² = 5, so with n = 2 the variance of the mean is 2.5.'},
+   {k:'quiz',h:'Divide by the right thing',q:'σ = 12 and n = 36. Standard error of the mean?',o:['2','0.33','3'],a:0,e:'12 ÷ √36 = 12 ÷ 6 = 2. Divide σ by √n, not by n.'},
+   {k:'read',h:'Without replacement: one more factor',b:'Units cannot repeat, so means vary even less.'+fm(`${fr('σ²','n')} × ${fr('N − n','N − 1')}`)+'For 2, 4, 6, 8 with n = 2: 2.5 × 2 ÷ 3 = 1.667.'},
+   {k:'quiz',h:'Spot the hidden word',q:'“Samples of 2 distinct values are drawn from 5 values.” Which variance?',o:['σ² ÷ n only','σ² ÷ n with the extra factor'],a:1,e:'Distinct means no repeats, so it is without replacement.'},
+   {k:'read',h:'Two groups',b:'Centres subtract. <b>Variances add.</b>'+fm('mean = μ₁ − μ₂',`variance = ${fr('σ₁²','n₁')} + ${fr('σ₂²','n₂')}`)+'For yes or no data, put {pi|π}(1 − π) in place of σ² and everything still works.'},
+   {k:'quiz',h:'Add, then root',q:'The variances of two sample means are 9 and 16. Standard error of their difference?',o:['7','5','25'],a:1,e:'√(9 + 16) = √25 = 5. Never add 3 and 4.'},
+   {k:'choice',h:'Plan for the exam',q:'What slows you down more?',o:['Listing the samples','Choosing the variance formula'],f:['Go in rows: first value fixed, second value moving. You will never miss one.','Ask two questions: yes or no data? With or without replacement? The formula follows.'],id:'What slows me down'},
+   {k:'sprint',h:'Listing sprint',b:'Write all 16 ordered samples of size 2, with replacement, from 2, 4, 6, 8. Go row by row.',sec:90,btn:'Start 90 seconds'},
+   {k:'quest',h:'Long question missions',list:'missions',xp:15},
+   {k:'end',h:'Samples cannot surprise you now',b:'You know where sample means gather and how far they spread. Next is chapter 14, where two variables move together.'}
+  ]
+},
+14:{
+  config:{title:'Regression quest',palette:'plum',storageKey:'stats12-quest-14-v1'},
+  glossary:{
+    regressor:'x, the variable you already know',
+    regressand:'y, the variable you want to predict',
+    residual:'the error e = y − ŷ, the vertical gap between a dot and the line',
+    slope:'b: how much y changes when x goes up by 1',
+    intercept:'a: the value of y when x is 0',
+    r:'correlation: how tightly the dots follow a straight line, from −1 to 1'
+  },
+  missions:[
+    ['Fit and estimate','x = 0, 10, 20, 30, 40 and y = 0.51, 0.55, 0.57, 0.59, 0.63. Fit y on x and estimate y at 25.'+solve('14.1-2a')],
+    ['Coins in a box','x = 10, 20, 30, 40 coins weigh y = 312, 509, 682, 865 with the box. Weight of the empty box? Of one coin?'+solve('14.1-6a')],
+    ['Both lines','x = 3, 2, 5, 1, 4 and y = 13, 9, 27, 8, 18. Fit both lines and explain the difference.'+solve('14.1-9a'),1],
+    ['Ages of couples','x = 25, 29, 30, 30, 31, 32, 33, 35, 37, 38 and y = 20, 22, 24, 29, 23, 31, 29, 31, 30, 31. Find r.'+solve('14.2-2a'),1],
+    ['No table given','X: mean 25, variance 25. Y: mean 38, variance 36. r = 0.75. Estimate Y at x = 40 and X at y = 58.'+solve('14.2-10b'),1],
+    ['The copying mistake','Totals for 25 pairs are given, but two pairs were wrong. Correct every total, then find r. The full numbers are in the question.'+solve('14.2-6a'),1]
+  ],
+  steps:[
+   {k:'read',h:'Two things moving together',b:'Bigger houses cost more rent. Older cars cost less. When two things move together, we can draw one line and predict. That line is this chapter.',btn:'Draw it'},
+   {k:'read',h:'Dots first, line second',b:'Each pair (x, y) is a dot. x is the {regressor}, Y is the {regressand}.'+fm('ŷ = a + bx')+'{slope|b} is the tilt of the line. {intercept|a} is where it starts.'},
+   {k:'quiz',h:'Who depends on whom?',q:'Rent depends on the size of the house. Which one is Y?',o:['Size','Rent'],a:1,e:'Y is the one that depends on the other.'},
+   {k:'read',h:'What makes a line the best?',b:'Every dot misses the line by a small gap, the {residual}. Square the gaps and add them. The best line has the smallest total. That is “least squares”.'},
+   {k:'tap',h:'Pull the line into place',b:'Pull hard three times and squeeze the errors to their least.',goal:3,leak:.5,add:.3,label:'PULL',unit:'pulls',done:'At the best line the errors add to 0 and their squares are the least.'},
+   {k:'read',h:'First b, then a',b:fm(`b = ${fr('nΣxy − (Σx)(Σy)','nΣx² − (Σx)²')}`,`a = ${YB} − b${XB}`)+'Σx² means square first, then add. (Σx)² means add first, then square.'},
+   {k:'quiz',h:'Find b',q:'n = 5, Σx = 15, Σy = 20, Σxy = 66, Σx² = 55. Find b.',o:['1.67','0.6','6'],a:1,e:'Top: 330 − 300 = 30. Bottom: 275 − 225 = 50. So b = 0.6.'},
+   {k:'quiz',h:'Now find a',q:`Same data: ${XB} = 3, ${YB} = 4, b = 0.6.`,o:['2.2','5.8','−2.2'],a:0,e:'4 − 0.6 × 3 = 2.2. The line is ŷ = 2.2 + 0.6x.'},
+   {k:'read',h:'Two lines, one crossing point',b:'To predict x you need a second line. The top stays the same. Only the bottom changes.'+fm(`b<sub>xy</sub> = ${fr('nΣxy − (Σx)(Σy)','nΣy² − (Σy)²')}`)+`Both lines pass through (${XB}, ${YB}), so they cross there.`},
+   {k:'quiz',h:'Slopes to r',q:'b<sub>yx</sub> = 0.6 and b<sub>xy</sub> = 1. Find r.',o:['1.6','0.6','0.775'],a:2,e:'√(0.6 × 1) = 0.775. Both slopes are positive, so r is positive.'},
+   {k:'list',h:'What r tells you',b:'{r} is one number with a lot to say.',it:['<b>Sign:</b> plus means y rises with x, minus means y falls.','<b>Size:</b> near 1 or −1 is strong, near 0 is weak.','<b>r = 1 or −1:</b> the two lines become one.','<b>r = 0:</b> the two lines are at right angles.','<b>A high r does not prove</b> that x causes y.']},
+   {k:'quiz',h:'Something is wrong',q:'You calculated r = 1.24. What do you do?',o:['Write “very strong”','Round it to 1','Check the totals again'],a:2,e:'r can never be more than 1. A wrong square is the usual reason.'},
+   {k:'choice',h:'Big numbers in the table',q:'x values are 1200, 1350, 1500. What will you do?',o:['Use them as they are','Make them small first: u = (x − p) ÷ h'],f:['Fine with a quick calculator. Check each square twice.','Good. r stays the same. At the end multiply b by k ÷ h.'],id:'Big numbers'},
+   {k:'sprint',h:'Memory sprint',b:'Write b, a, the second slope and r from memory. Then draw one line under the part they all share.',sec:60,btn:'Start 60 seconds'},
+   {k:'reflect',h:'Your table',q:'Which five columns will you draw first in a correlation question?',id:'My first table, chapter 14',ph:'x, y, ...'},
+   {k:'quest',h:'Long question missions',list:'missions',xp:15},
+   {k:'end',h:'You can predict now',b:'One table, two lines, one r. That covers the long questions of this chapter. Go to the Exam room in the study guide and try a timed set.'}
+  ]
+}
+};
+const CHAPTER=QUESTS[location.hash.slice(1)]?location.hash.slice(1):(()=>{try{return QUESTS[localStorage.getItem('stats12-quest-last')]?localStorage.getItem('stats12-quest-last'):'10'}catch(e){return '10'}})();
+try{localStorage.setItem('stats12-quest-last',CHAPTER);const g=JSON.parse(localStorage.getItem('stats12-guide-v1')||'{}');if(g.theme)document.documentElement.dataset.theme=g.theme}catch(e){}
+addEventListener('hashchange',()=>location.reload());
+
+/* ============ EDIT HERE: CONFIG (shared by the three quests) ============ */
+const CONFIG={
+  levels:[[0,'Beginner'],[40,'Getting it'],[100,'Solver'],[180,'Board ready'],[280,'Distinction'],[420,'Topper']],
+  xp:{read:5,tap:15,quizFirst:15,quizRetry:8,reveal:3,choice:5,reflect:8,sprint:15},
+  bonusChance:.2,                // chance of a random bonus on any reward
+  streak:true, haptics:true, particles:true, sound:false,
+  praise:['Nice!','Yes!','Keep going!','Sharp!','Marks earned!'],
+  text:{start:'Show me',got:'Got it',next:'Next',cont:'Continue',revealFirst:'Reveal first',reveal:'Reveal next',
+        save:'Save',done:'Mission done ✓',sprint:'Start sprint',replay:'Replay from the start',upNext:'Up next: 🔒 ',
+        missionNote:'Solve it on paper first. Tap done only when your answer matches.',
+        library:'Review',libraryH:'Your library',review:'Review',flip:'Flip to see the answer',back:'Back to my quest'},
+  ...QUESTS[CHAPTER].config
+};
+const PALETTES={
+  paper:{light:{bg:'#f3ede0',card:'#fffaf0',ink:'#1c1a15',mut:'#6b6558',co:'#ff5a3c',gr:'#1f6b52',my:'#f4c542'},dark:{bg:'#16130e',card:'#221e16',ink:'#f2ead8',mut:'#a79f8c',co:'#ff7a5c',gr:'#4fc59d',my:'#f4c542'}},
+  sky:{light:{bg:'#e7f0f7',card:'#f8fbfd',ink:'#10222f',mut:'#52697a',co:'#ff7a1a',gr:'#12805c',my:'#ffd23f'},dark:{bg:'#0d1a24',card:'#15262f',ink:'#e4eef5',mut:'#8fa7b8',co:'#ff9442',gr:'#43c59e',my:'#ffd23f'}},
+  mint:{light:{bg:'#e9f3ea',card:'#fbfffb',ink:'#15261b',mut:'#56695b',co:'#e0457b',gr:'#1b7a4b',my:'#f6d743'},dark:{bg:'#0f1a13',card:'#17261c',ink:'#e4f1e6',mut:'#93ab98',co:'#ff6b9a',gr:'#52d28b',my:'#f6d743'}},
+  plum:{light:{bg:'#f1e9f4',card:'#fdf8ff',ink:'#241329',mut:'#6c5a74',co:'#ff4f6d',gr:'#2e7d6b',my:'#ffcf4a'},dark:{bg:'#170f1b',card:'#221729',ink:'#efe4f4',mut:'#a38fb0',co:'#ff7088',gr:'#5cc7ae',my:'#ffcf4a'}}
+};
+
+/* ============ the engine reads these three names ============ */
+const GLOSSARY=QUESTS[CHAPTER].glossary,LISTS={missions:QUESTS[CHAPTER].missions},STEPS=QUESTS[CHAPTER].steps;
+
+/* =====================================================================
+   ENGINE: you rarely need to edit below this line
+   ===================================================================== */
+const CFG=CONFIG,TX=CFG.text,LV=CFG.levels;
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+(function(){const p=PALETTES[CFG.palette]||PALETTES.paper,mk=o=>Object.entries(o).map(([k,v])=>`--${k}:${v}`).join(';'),e=document.createElement('style');
+e.textContent=`:root{${mk(p.light)};color-scheme:light}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){${mk(p.dark)};color-scheme:dark}}:root[data-theme="dark"]{${mk(p.dark)};color-scheme:dark}`;document.head.appendChild(e);document.title=CFG.title;$('#ttl').textContent=CFG.title})();
+const lvl=x=>LV.reduce((a,l,i)=>x>=l[0]?i:a,0);
+const D0={i:0,xp:0,q:{},day:'',st:0,notes:{}};let S;
+try{S=Object.assign({},D0,JSON.parse(localStorage.getItem(CFG.storageKey)))}catch(e){S=Object.assign({},D0)}
+S.q=S.q||{};S.notes=S.notes||{};
+const save=()=>{try{localStorage.setItem(CFG.storageKey,JSON.stringify(S))}catch(e){}};
+const td=new Date(),ds=d=>d.toISOString().slice(0,10);
+if(S.day!==ds(td)){S.st=S.day===ds(new Date(td-864e5))?S.st+1:1;S.day=ds(td);save()}
+const tm=(w,d)=>`<span class="tm" tabindex="0" data-d="${esc(d)}">${w}</span>`;
+const T=s=>String(s).replace(/\[([^|\]]+)\|([^\]]+)\]/g,(m,a,b)=>tm(a,b)).replace(/\{([\w-]+)(?:\|([^}]+))?\}/g,(m,k,a)=>GLOSSARY[k]?tm(a||k,GLOSSARY[k]):m);
+
+/* effects */
+const pc=$('#pt'),px=pc.getContext('2d');let P=[],run=0,AC;
+const rs=()=>{pc.width=innerWidth;pc.height=innerHeight};rs();addEventListener('resize',rs);
+function burst(x,y,n=18){if(RM||!CFG.particles)return;const cs=[css('--co'),css('--my'),css('--gr')];for(let i=0;i<n;i++){const a=Math.random()*6.28,v=2+Math.random()*5;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:1,c:cs[i%3],r:4+Math.random()*5})}if(!run)lp()}
+function lp(){run=1;px.clearRect(0,0,pc.width,pc.height);P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.l-=.02;px.globalAlpha=Math.max(p.l,0);px.fillStyle=p.c;px.fillRect(p.x,p.y,p.r,p.r)});if(P.length)requestAnimationFrame(lp);else run=0}
+const vib=()=>{try{CFG.haptics&&navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+function beep(f=660,d=.08){if(!CFG.sound)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function pop(t,big){const p=$('#pop');p.textContent=t;p.className='';void p.offsetWidth;p.className='on'+(big?' big':'')}
+function head(){const l=lvl(S.xp),a=LV[l][0],nx=LV[l+1];$('#lv').textContent=LV[l][1];$('#xt').textContent=nx?S.xp+' / '+nx[0]+' XP':S.xp+' XP';$('#xb').style.width=(nx?(S.xp-a)/(nx[0]-a)*100:100)+'%';$('#sk').textContent=CFG.streak?'🔥 '+S.st:''}
+function gain(n,x,y){const o=lvl(S.xp),bn=Math.random()<CFG.bonusChance?Math.ceil(n/2):0;S.xp+=n+bn;const l=lvl(S.xp);head();save();burst(x??innerWidth/2,y??innerHeight/2);vib();
+if(l>o){pop('LEVEL UP: '+LV[l][1],1);burst(innerWidth/2,innerHeight/3,70);beep(880,.25)}else{pop('+'+(n+bn)+' XP'+(bn?' bonus!':Math.random()<.35?' · '+pick(CFG.praise):''));beep()}}
+
+/* button and flow */
+const go=$('#go');let lock=0,run2=0;
+function setBtn(t,f,free){go.textContent=t;go.style.visibility=t?'visible':'hidden';
+const h=e=>{if(!free&&Date.now()<lock)return;f(e)};go.onpointerdown=e=>{e.preventDefault();h(e)};go.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h(e)}}}
+const arm=ms=>lock=Date.now()+ms;
+const next=()=>{S.i=Math.min(S.i+1,STEPS.length-1);save();render()};
+const R={read,tap,quiz,choice,reflect,list,sprint,quest,end};
+function render(){run2++;rvBtn();const s=STEPS[S.i],c=$('#card');c.onclick=null;$('#tip').classList.remove('on');
+c.classList.remove('in');void c.offsetWidth;c.classList.add('in');arm(450);window.scrollTo(0,0);
+const n=STEPS[S.i+1];$('#nx').textContent=n?TX.upNext+n.h:'';
+(R[s.k]||read)(s,c,`<span class="kk">Step ${S.i+1} of ${STEPS.length}</span>`)}
+const top=(s,kk,extra='')=>`${kk}<h2>${T(s.h)}</h2>${extra}`;
+
+function read(s,c,kk){c.innerHTML=top(s,kk,`<p>${T(s.b)}</p>`);setBtn(s.btn||TX.got,e=>{gain(CFG.xp.read,e.clientX,e.clientY);next()})}
+
+function tap(s,c,kk){const g=s.goal||3,u=s.unit||'spikes';c.innerHTML=top(s,kk,`<p>${T(s.b)}</p><div class="nr" id="nr"><div class="fill" id="fl"></div><div class="line"></div></div><p class="cnt" id="cn">0 of ${g} ${u}</p>`);
+let ch=0,k=0,t0=performance.now();const id=run2,fl=$('#fl'),nr=$('#nr');
+(function f(t){if(id!==run2)return;ch=Math.max(0,ch-(t-t0)/1000*(s.leak||.5));t0=t;fl.style.height=Math.min(ch,1)*100+'%';requestAnimationFrame(f)})(t0);
+setBtn(s.label||'TAP ⚡',()=>{ch+=s.add||.3;vib();if(ch>=.82){ch=0;k++;const r=nr.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,26);beep(760);nr.classList.remove('f');void nr.offsetWidth;nr.classList.add('f');$('#cn').textContent=k+' of '+g+' '+u;
+if(k>=g){$('#cn').textContent=s.done||'Nicely done.';arm(700);setBtn(TX.cont,e=>{gain(CFG.xp.tap,e.clientX,e.clientY);next()})}}},1)}
+
+function quiz(s,c,kk){c.innerHTML=top(s,kk,`<p><b>${T(s.q)}</b></p>`)+s.o.map((o,i)=>`<button class="opt" data-i="${i}">${T(o)}</button>`).join('')+'<p class="ex" id="ex"></p>';setBtn('',()=>{});let tr=0,d=0;
+c.onclick=e=>{const b=e.target.closest('.opt');if(!b||d)return;if(+b.dataset.i===s.a){d=1;b.classList.add('ok');$('#ex').textContent=s.e;const r=b.getBoundingClientRect();gain(tr?CFG.xp.quizRetry:CFG.xp.quizFirst,r.left+r.width/2,r.top);arm(500);setBtn(TX.next,next)}else{tr++;b.classList.add('no');b.disabled=true;$('#ex').textContent='Not quite. Try another.'}}}
+
+function choice(s,c,kk){c.innerHTML=top(s,kk,`<p><b>${T(s.q)}</b></p>`)+s.o.map((o,i)=>`<button class="opt" data-i="${i}">${T(o)}</button>`).join('')+'<p class="ex" id="ex"></p>';setBtn('',()=>{});let d=0;
+c.onclick=e=>{const b=e.target.closest('.opt');if(!b||d)return;d=1;b.classList.add('ok');const i=+b.dataset.i;$('#ex').textContent=(s.f||[])[i]||'Good choice.';if(s.id){S.notes[s.id]=s.o[i];save()}const r=b.getBoundingClientRect();gain(CFG.xp.choice,r.left+r.width/2,r.top);arm(500);setBtn(TX.next,next)}}
+
+function reflect(s,c,kk){c.innerHTML=top(s,kk,`<p><b>${T(s.q)}</b></p><textarea class="ta" id="ta" maxlength="400" placeholder="${esc(s.ph||'')}"></textarea>`);const ta=$('#ta');ta.value=S.notes[s.id]||'';
+const upd=()=>setBtn(ta.value.trim().length>2?TX.save:'',e=>{S.notes[s.id||'note'+S.i]=ta.value.trim();save();gain(CFG.xp.reflect,e.clientX,e.clientY);next()});upd();ta.oninput=upd}
+
+function list(s,c,kk){c.innerHTML=top(s,kk,`<p>${T(s.b||'')}</p><div id="li"></div>`);let k=0;const li=$('#li');
+const st=e=>{const d=document.createElement('div');d.className='it';d.innerHTML=T(s.it[k]);li.appendChild(d);k++;gain(CFG.xp.reveal,e.clientX,e.clientY);d.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});
+if(k===s.it.length){arm(500);setBtn(TX.cont,next)}else setBtn(TX.reveal+' ('+k+'/'+s.it.length+')',st)};setBtn(TX.revealFirst,st)}
+
+function sprint(s,c,kk){const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');c.innerHTML=top(s,kk,`<p>${T(s.b)}</p><div class="clock" id="ck">${fmt(s.sec)}</div>`);
+setBtn(s.btn||TX.sprint,()=>{const end=Date.now()+s.sec*1000,id=run2;setBtn('',()=>{});(function f(){if(id!==run2)return;const r=Math.max(0,Math.ceil((end-Date.now())/1000));$('#ck').textContent=fmt(r);
+if(r>0)setTimeout(f,250);else{gain(CFG.xp.sprint);arm(600);setBtn(TX.cont,next)}})()})}
+
+function quest(s,c){const L=LISTS[s.list]||[],i=S.q[s.list]||0;if(i>=L.length){next();return}const m=L[i];
+c.innerHTML=`<span class="kk">${T(s.h)} · ${i+1} of ${L.length}</span><h2>${T(m[0])}</h2><p>${T(m[1])}</p>`+(m[2]?'<p><span class="st">★ High value</span></p>':'')+`<p class="sm">${TX.missionNote}</p>`;
+setBtn(TX.done,e=>{gain(s.xp||10,e.clientX,e.clientY);S.q[s.list]=i+1;save();if(i+1>=L.length){pop('Section complete!',1);burst(innerWidth/2,innerHeight/3,70);next()}else render()})}
+
+function end(s,c,kk){const l=lvl(S.xp),notes=Object.entries(S.notes).map(([k,v])=>`<div class="it"><b>${esc(k)}</b><br>${esc(v)}</div>`).join('');
+c.innerHTML=top(s,kk,`<p>${T(s.b)}</p><p><span class="st">${LV[l][1]} · ${S.xp} XP${CFG.streak?' · 🔥 '+S.st:''}</span></p>${notes}<p class="sm"><a href="#" id="rs">Reset progress</a></p>`);let sure=0;
+c.onclick=e=>{if(e.target.id!=='rs')return;e.preventDefault();if(!sure){sure=1;e.target.textContent='Tap again to confirm'}else{S=JSON.parse(JSON.stringify(D0));S.day=ds(td);S.st=1;save();head();render()}};
+setBtn(TX.replay,()=>{S.i=0;save();render()})}
+
+/* review library: revisit finished steps as flashcards (no XP) */
+const RVX=['tap','sprint','end'];
+const revList=()=>STEPS.map((s,i)=>({s,i})).filter(o=>o.i<S.i&&!RVX.includes(o.s.k));
+function rvBtn(){$('#rv').style.display=revList().length?'block':'none'}
+function openReview(){run2++;$('#tip').classList.remove('on');$('#nx').textContent='';const L=revList(),c=$('#card');
+c.classList.remove('in');void c.offsetWidth;c.classList.add('in');window.scrollTo(0,0);
+c.innerHTML=`<span class="kk">${TX.library}</span><h2>${TX.libraryH}</h2><p class="sm">Tap a card to revisit it. Reviewing never costs or earns XP.</p>`+L.map((o,j)=>`<button class="opt lib" data-j="${j}"><span class="kk">Step ${o.i+1}</span>${T(o.s.h)}</button>`).join('');
+c.onclick=e=>{const b=e.target.closest('.lib');if(b)showCard(L,+b.dataset.j)};
+setBtn(TX.back,()=>{c.onclick=null;render()},1)}
+function showCard(L,j){const s=L[j].s,c=$('#card');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');window.scrollTo(0,0);let b='';
+if(s.k==='read')b=`<p>${T(s.b)}</p>`;
+else if(s.k==='quiz')b=`<p><b>${T(s.q)}</b></p><button class="opt" id="fp">${TX.flip}</button><div id="ans" hidden><div class="opt ok">${T(s.o[s.a])}</div><p class="ex">${T(s.e)}</p></div>`;
+else if(s.k==='choice')b=`<p><b>${T(s.q)}</b></p>`+(S.notes[s.id]?`<div class="opt ok">${esc(S.notes[s.id])}</div>`:'');
+else if(s.k==='reflect')b=`<p><b>${T(s.q)}</b></p><div class="it">${esc(S.notes[s.id]||'(no note yet)')}</div>`;
+else if(s.k==='list')b=s.it.map(x=>`<div class="it">${T(x)}</div>`).join('');
+else if(s.k==='quest')b=(LISTS[s.list]||[]).slice(0,S.q[s.list]||0).map(m=>`<div class="it"><b>${T(m[0])}</b><br>${T(m[1])}</div>`).join('')||'<p class="sm">No missions done yet.</p>';
+c.innerHTML=`<span class="kk">${TX.review} · ${j+1} / ${L.length}</span><h2>${T(s.h)}</h2>${b}<div class="nv"><button class="mini" id="pv" aria-label="Previous card"${j?'':' disabled'}>‹</button><button class="mini" id="lb" aria-label="All cards">☰</button><button class="mini" id="nt" aria-label="Next card"${j<L.length-1?'':' disabled'}>›</button></div>`;
+c.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='fp'){t.hidden=true;$('#ans').hidden=false}else if(t.id==='pv')showCard(L,j-1);else if(t.id==='nt')showCard(L,j+1);else if(t.id==='lb')openReview()}}
+$('#rv').onclick=openReview;
+
+document.addEventListener('click',e=>{const t=e.target.closest('.tm'),p=$('#tip');if(t){p.innerHTML='<b>'+t.textContent+':</b> '+esc(t.dataset.d);p.classList.add('on')}else p.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('tm'))e.target.click()});
+head();render();
+document.querySelector('.sw a[href="#'+CHAPTER+'"]').setAttribute('aria-current','page');
+})();
+</script></body></html>
